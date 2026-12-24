@@ -16,6 +16,8 @@ const app = express();
 // Only the three frontends listed in CLIENT_URLS may call the API from a browser.
 app.use(cors({ origin: (process.env.CLIENT_URLS || '').split(',') }));
 app.use(express.json());
+// Serves uploaded car images.
+app.use('/uploads', express.static(require('path').join(__dirname, 'uploads')));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'VoyaGo API' }));
 
