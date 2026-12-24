@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+/* Each app has its own accent colour so the interfaces are easy to tell apart. */
+@theme {
+  --color-brand: #0f6b5c;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
