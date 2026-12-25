@@ -31,6 +31,7 @@ const imageUpload = (folder) => {
 
 exports.carImages = imageUpload('cars');
 exports.hotelImages = imageUpload('hotels');
+exports.packageImages = imageUpload('packages');
 
 // Works for any folder: /uploads/<folder>/<file>
 exports.deleteImages = (urls = []) => Promise.all(
