@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 
-const links = [['/', 'Dashboard'], ['/manage-users', 'Manage users'], ['/manage-staff', 'Manage staff'], ['/manage-destinations', 'Manage destinations'], ['/manage-packages', 'Manage packages'], ['/manage-hotels', 'Manage hotels'], ['/manage-transport', 'Manage transport'], ['/manage-cars', 'Manage cars'], ['/manage-bookings', 'Manage bookings'], ['/manage-enquiries', 'Manage enquiries']];
+const links = [['/', 'Dashboard'], ['/manage-users', 'Manage users'], ['/manage-staff', 'Manage staff'], ['/manage-destinations', 'Manage destinations'], ['/manage-packages', 'Manage packages'],['/package-bookings', 'Package Bookings'], ['/manage-hotels', 'Manage hotels'], ['/manage-transport', 'Manage transport'], ['/manage-cars', 'Manage cars'], ['/manage-bookings', 'Manage bookings'], ['/manage-enquiries', 'Manage enquiries']];
 
 export default function Sidebar() {
   return (

@@ -23,7 +23,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'VoyaGo A
 
 const routes = {
   auth: 'auth', users: 'user', destinations: 'destination', packages: 'package', hotels: 'hotel',
-  transports: 'transport', cars: 'car', 'travel-bookings': 'travelBooking',
+  transports: 'transport', cars: 'car', 'travel-bookings': 'travelBooking', 'package-bookings': 'packageBooking',
   'car-rentals': 'carRental', enquiries: 'enquiry',
 };
 for (const [path, file] of Object.entries(routes)) {

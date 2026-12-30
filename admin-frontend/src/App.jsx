@@ -13,6 +13,8 @@ import ManageTransport from './pages/ManageTransport';
 import ManageCars from './pages/ManageCars';
 import ManageBookings from './pages/ManageBookings';
 import ManageEnquiries from './pages/ManageEnquiries';
+import PackageBookings from './pages/PackageBookings';
+
 
 // Every page except Login requires a signed-in admin user.
 function Layout() {
@@ -45,6 +47,7 @@ export default function App() {
         <Route path="/manage-cars" element={<ManageCars />} />
         <Route path="/manage-bookings" element={<ManageBookings />} />
         <Route path="/manage-enquiries" element={<ManageEnquiries />} />
+        <Route path="/package-bookings" element={<PackageBookings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
