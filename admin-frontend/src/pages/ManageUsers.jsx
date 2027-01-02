@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import CustomerDetails from '../components/CustomerDetails';
 
 export default function ManageUsers() {
   const [customers, setCustomers] = useState([]);
@@ -7,6 +8,7 @@ export default function ManageUsers() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(0);
+  const [selectedId, setSelectedId] = useState(null);
 
   useEffect(() => {
     let ignore = false;
@@ -31,15 +33,15 @@ export default function ManageUsers() {
   }, [reload]);
 
   const term = search.trim().toLowerCase();
-  const filtered = customers.filter(
-    (u) => u.name?.toLowerCase().includes(term) || u.email?.toLowerCase().includes(term)
+  const filtered = customers.filter((u) =>
+    [u.name, u.email, u.phone, u.country].some((value) => value?.toLowerCase().includes(term))
   );
 
   return (
     <section>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Manage users</h1>
+          <h1 className="text-2xl font-bold">Manage customers</h1>
           <p className="mt-1 text-slate-600">
             {loading || error ? 'Registered customers' : `${customers.length} registered customers`}
           </p>
@@ -48,9 +50,9 @@ export default function ManageUsers() {
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search name or email"
+          placeholder="Search name, email, phone or country"
           aria-label="Search customers"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 sm:w-72"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 sm:w-80"
         />
       </div>
 
@@ -78,8 +80,11 @@ export default function ManageUsers() {
               <tr>
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Telephone</th>
+                <th className="px-4 py-3">Country</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Joined</th>
+                <th className="px-4 py-3">Details</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
@@ -87,6 +92,8 @@ export default function ManageUsers() {
                 <tr key={u._id}>
                   <td className="px-4 py-3 font-medium text-slate-900">{u.name}</td>
                   <td className="px-4 py-3">{u.email}</td>
+                  <td className="px-4 py-3">{u.phone || '-'}</td>
+                  <td className="px-4 py-3">{u.country || '-'}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2 py-1 text-xs font-semibold ${
@@ -99,12 +106,19 @@ export default function ManageUsers() {
                   <td className="px-4 py-3">
                     {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '-'}
                   </td>
+                  <td className="px-4 py-3">
+                    <button type="button" onClick={() => setSelectedId(u._id)} className="font-semibold underline">
+                      View
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
+
+      {selectedId && <CustomerDetails id={selectedId} onClose={() => setSelectedId(null)} />}
     </section>
   );
 }

@@ -25,12 +25,14 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const signIn = async (path, body) => {
-    const { data } = await api.post(path, body);
+
+  const signIn = async (path, body, config) => {
+    const { data } = await api.post(path, body, config);
     if (data.user.role !== ROLE) throw new Error(`This account cannot use the ${ROLE} app.`);
     localStorage.setItem(TOKEN_KEY, data.token);
     setUser(data.user);
   };
+
 
   const value = {
     user,
@@ -38,6 +40,7 @@ export function AuthProvider({ children }) {
     logout,
     login: (body) => signIn('/auth/login', body),
     register: (body) => signIn('/auth/register', body),
+    updateUser: (changes) => setUser((u) => ({ ...u, ...changes })),
   };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

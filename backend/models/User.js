@@ -7,6 +7,12 @@ const userSchema = new mongoose.Schema({
   password: { type: String, required: true, minlength: 8, select: false },
   role: { type: String, enum: ['customer', 'staff', 'admin'], default: 'customer' },
   isActive: { type: Boolean, default: true },
+  phone: { type: String, trim: true },
+  address: { type: String, trim: true },
+  country: { type: String, trim: true },
+  idType: { type: String, enum: ['nic', 'passport'], select: false },
+  idNumber: { type: String, trim: true, uppercase: true, select: false },
+  idPhotos: { type: [String], select: false },
 }, { timestamps: true });
 
 // Hash the password before saving.
